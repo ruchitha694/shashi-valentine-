@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shashi ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9acb,#ffc3e0,#ffe6f2);
+    position:relative;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation: float 8s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{transform:translateY(0) scale(1);}
+    100%{transform:translateY(-110vh) scale(1.5);}
+}
+
+.container{
+    background:rgba(255,255,255,0.9);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+    max-width:400px;
+    position:relative;
+    z-index:10;
+}
+
+h1{
+    font-size:32px;
+    color:#ff2e7e;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:18px;
+    margin-bottom:20px;
+    color:#444;
+}
+
+img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin:5px;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ff2e7e;
+    color:white;
+}
+
+.yes:hover{
+    background:#ff0059;
+    transform:scale(1.1);
+}
+
+.no{
+    background:#eee;
+}
+
+#message{
+    margin-top:15px;
+    font-size:18px;
+    color:#ff2e7e;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts Script Will Add Hearts Here -->
+
+<div class="container">
+    <h1>Shashi 💖</h1>
+    <img src="shashi.jpg" alt="Shashi"
+         onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80'">
+
+    <p>You make my world brighter every single day ✨<br>
+    Will you be my Valentine? 💌</p>
+
+    <button class="yes" onclick="sayYes()">Yes ❤️</button>
+    <button class="no" onmouseover="moveButton(this)">No 😅</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+/* Create floating hearts */
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+}
+
+/* Yes Button */
+function sayYes(){
+    document.getElementById("message").innerHTML=
+    "Yayyyy Shashi 💕 You just made my heart explode with happiness! 💞";
+    confetti();
+}
+
+/* Move No Button */
+function moveButton(btn){
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*80+"%";
+    btn.style.left=Math.random()*80+"%";
+}
+
+/* Simple Heart Confetti */
+function confetti(){
+    for(let i=0;i<20;i++){
+        let heart=document.createElement("div");
+        heart.innerHTML="💖";
+        heart.style.position="absolute";
+        heart.style.left="50%";
+        heart.style.top="50%";
+        heart.style.fontSize="25px";
+        heart.style.transition="1s";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.style.left=Math.random()*100+"vw";
+            heart.style.top=Math.random()*100+"vh";
+            heart.style.opacity=0;
+        },10);
+
+        setTimeout(()=>heart.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
